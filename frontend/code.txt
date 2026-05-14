@@ -1,0 +1,733 @@
+public class data {
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+public class StudentController {
+
+    public Student__c stu {get; set;}
+
+    public List<Student__c> studentList {get; set;}
+
+    // Constructor
+    public StudentController() {
+
+        stu = new Student__c();
+
+        studentList = [
+            SELECT Id,
+                   Name,
+                   Roll_No__c,
+                   Class__c,
+                   Mobile_No__c
+            FROM Student__c
+        ];
+    }
+
+    // Insert Student
+    public void saveStudent() {
+
+        insert stu;
+
+        stu = new Student__c();
+
+        studentList = [
+            SELECT Id,
+                   Name,
+                   Roll_No__c,
+                   Class__c,
+                   Mobile_No__c
+            FROM Student__c
+        ];
+    }
+
+    // Delete Student
+    public void deleteStudent() {
+
+        String sid =
+            ApexPages.currentPage().getParameters().get('sid');
+
+        Student__c s =
+            [SELECT Id
+             FROM Student__c
+             WHERE Id = :sid];
+
+        delete s;
+
+        studentList = [
+            SELECT Id,
+                   Name,
+                   Roll_No__c,
+                   Class__c,
+                   Mobile_No__c
+            FROM Student__c
+        ];
+    }
+}
+<apex:page controller="StudentController">
+
+    <apex:form>
+
+        <h1>Student Management System</h1>
+
+        <apex:pageBlock title="Add Student">
+
+            <apex:pageBlockSection columns="2">
+
+                <apex:inputField value="{!stu.Name}"/>
+
+                <apex:inputField value="{!stu.Roll_No__c}"/>
+
+                <apex:inputField value="{!stu.Class__c}"/>
+
+                <apex:inputField value="{!stu.Mobile_No__c}"/>
+
+            </apex:pageBlockSection>
+
+            <apex:commandButton
+                value="Save"
+                action="{!saveStudent}"/>
+
+        </apex:pageBlock>
+
+        <br/>
+
+        <apex:pageBlock title="Student Records">
+
+            <apex:pageBlockTable value="{!studentList}"
+                                 var="s">
+
+                <apex:column value="{!s.Name}"
+                             headerValue="Name"/>
+
+                <apex:column value="{!s.Roll_No__c}"
+                             headerValue="Roll No"/>
+
+                <apex:column value="{!s.Class__c}"
+                             headerValue="Class"/>
+
+                <apex:column value="{!s.Mobile_No__c}"
+                             headerValue="Mobile No"/>
+
+                <apex:column headerValue="Delete">
+
+                    <apex:commandLink
+                        value="Delete"
+                        action="{!deleteStudent}">
+
+                        <apex:param name="sid"
+                                    value="{!s.Id}"/>
+
+                    </apex:commandLink>
+
+                </apex:column>
+
+            </apex:pageBlockTable>
+
+        </apex:pageBlock>
+
+    </apex:form>
+
+</apex:page>
+public class EmployeeManagementSystem {
+
+    // Insert Employee
+    public static void addEmployee(Integer empId,
+                                   String empName,
+                                   String email,
+                                   Date birthDate,
+                                   String department) {
+
+        Employee__c emp = new Employee__c();
+
+        emp.Emp_ID__c = empId;
+        emp.Emp_Name__c = empName;
+        emp.Email__c = email;
+        emp.Birth_Date__c = birthDate;
+        emp.Department__c = department;
+
+        insert emp;
+
+        System.debug('Employee Added Successfully');
+    }
+
+    // Display Employees
+    public static void displayEmployees() {
+
+        List<Employee__c> empList =
+            [SELECT Emp_ID__c,
+                    Emp_Name__c,
+                    Email__c,
+                    Birth_Date__c,
+                    Department__c
+             FROM Employee__c];
+
+        for(Employee__c emp : empList) {
+
+            System.debug('--------------------------------');
+
+            System.debug('Emp ID: ' + emp.Emp_ID__c);
+
+            System.debug('Emp Name: ' + emp.Emp_Name__c);
+
+            System.debug('Email: ' + emp.Email__c);
+
+            System.debug('Birth Date: ' + emp.Birth_Date__c);
+
+            System.debug('Department: ' + emp.Department__c);
+        }
+    }
+
+    // Search Employee
+    public static void searchEmployee(Integer empId) {
+
+        List<Employee__c> empList =
+            [SELECT Emp_Name__c,
+                    Email__c,
+                    Birth_Date__c,
+                    Department__c
+             FROM Employee__c
+             WHERE Emp_ID__c = :empId];
+
+        if(empList.size() > 0) {
+
+            Employee__c emp = empList[0];
+
+            System.debug('Employee Found');
+
+            System.debug('Name: ' + emp.Emp_Name__c);
+
+            System.debug('Email: ' + emp.Email__c);
+
+            System.debug('Department: ' + emp.Department__c);
+        }
+        else {
+
+            System.debug('Employee Not Found');
+        }
+    }
+
+    // Delete Employee
+    public static void deleteEmployee(Integer empId) {
+
+        List<Employee__c> empList =
+            [SELECT Id
+             FROM Employee__c
+             WHERE Emp_ID__c = :empId];
+
+        if(empList.size() > 0) {
+
+            delete empList[0];
+
+            System.debug('Employee Deleted');
+        }
+        else {
+
+            System.debug('Employee Not Found');
+        }
+    }
+
+    // Update Department
+    public static void updateDepartment(Integer empId,
+                                        String newDepartment) {
+
+        List<Employee__c> empList =
+            [SELECT Id, Department__c
+             FROM Employee__c
+             WHERE Emp_ID__c = :empId];
+
+        if(empList.size() > 0) {
+
+            Employee__c emp = empList[0];
+
+            emp.Department__c = newDepartment;
+
+            update emp;
+
+            System.debug('Department Updated');
+        }
+        else {
+
+            System.debug('Employee Not Found');
+        }
+    }
+}
+EmployeeManagementSystem.addEmployee(
+    101,
+    'Rahul',
+    'rahul@gmail.com',
+    Date.newInstance(2003,5,10),
+    'IT'
+);
+EmployeeManagementSystem.displayEmployees();
+EmployeeManagementSystem.searchEmployee(101);
+EmployeeManagementSystem.updateDepartment(
+    101,
+    'HR'
+);
+EmployeeManagmentSystem.deleteEmployees();
+
+public class ProductInventoryController {
+
+    public Product_Inventory__c prod {get; set;}
+
+    public List<Product_Inventory__c> productList {get; set;}
+
+    // Constructor
+    public ProductInventoryController() {
+
+        prod = new Product_Inventory__c();
+
+        productList = [
+            SELECT Id,
+                   Name,
+                   Serial_No__c,
+                   Manufacture_Date__c,
+                   Expiry_Date__c
+            FROM Product_Inventory__c
+        ];
+    }
+
+    // Save Product
+    public void saveProduct() {
+
+        insert prod;
+
+        prod = new Product_Inventory__c();
+
+        productList = [
+            SELECT Id,
+                   Name,
+                   Serial_No__c,
+                   Manufacture_Date__c,
+                   Expiry_Date__c
+            FROM Product_Inventory__c
+        ];
+    }
+
+    // Delete Product
+    public void deleteProduct() {
+
+        String pid =
+            ApexPages.currentPage().getParameters().get('pid');
+
+        Product_Inventory__c p =
+            [SELECT Id
+             FROM Product_Inventory__c
+             WHERE Id = :pid];
+
+        delete p;
+
+        productList = [
+            SELECT Id,
+                   Name,
+                   Serial_No__c,
+                   Manufacture_Date__c,
+                   Expiry_Date__c
+            FROM Product_Inventory__c
+        ];
+    }
+}
+<apex:page controller="ProductInventoryController">
+
+    <apex:form>
+
+        <h1>Product Inventory Management</h1>
+
+        <apex:pageBlock title="Add Product">
+
+            <apex:pageBlockSection columns="2">
+
+                <apex:inputField value="{!prod.Name}"/>
+
+                <apex:inputField value="{!prod.Serial_No__c}"/>
+
+                <apex:inputField value="{!prod.Manufacture_Date__c}"/>
+
+                <apex:inputField value="{!prod.Expiry_Date__c}"/>
+
+            </apex:pageBlockSection>
+
+            <apex:commandButton
+                value="Save Product"
+                action="{!saveProduct}"/>
+
+        </apex:pageBlock>
+
+        <br/>
+
+        <apex:pageBlock title="Product Records">
+
+            <apex:pageBlockTable value="{!productList}"
+                                 var="p">
+
+                <apex:column value="{!p.Name}"
+                             headerValue="Product Name"/>
+
+                <apex:column value="{!p.Serial_No__c}"
+                             headerValue="Serial No"/>
+
+                <apex:column value="{!p.Manufacture_Date__c}"
+                             headerValue="Manufacture Date"/>
+
+                <apex:column value="{!p.Expiry_Date__c}"
+                             headerValue="Expiry Date"/>
+
+                <apex:column headerValue="Delete">
+
+                    <apex:commandLink
+                        value="Delete"
+                        action="{!deleteProduct}">
+
+                        <apex:param name="pid"
+                                    value="{!p.Id}"/>
+
+                    </apex:commandLink>
+
+                </apex:column>
+
+            </apex:pageBlockTable>
+
+        </apex:pageBlock>
+
+    </apex:form>
+
+</apex:page>
+public class ZES1 {
+
+    // Method WITHOUT Attachment
+    public static void sendMailWithoutAttachment() {
+
+        Messaging.SingleEmailMessage mail =
+            new Messaging.SingleEmailMessage();
+
+        // Recipient Email
+        mail.setToAddresses(
+            new String[] {'kadambarimarne1@gmail.com'}
+        );
+
+        // Subject
+        mail.setSubject('Salesforce Email Without Attachment');
+
+        // Body
+        mail.setPlainTextBody(
+            'Hello! This email is sent without attachment.'
+        );
+
+        // Send Email
+        Messaging.sendEmail(
+            new Messaging.SingleEmailMessage[] {mail}
+        );
+
+        System.debug('Mail Without Attachment Sent Successfully');
+    }
+
+
+
+    // Method WITH Attachment
+    public static void sendMailWithAttachment() {
+
+        Messaging.SingleEmailMessage mail =
+            new Messaging.SingleEmailMessage();
+
+        // Recipient Email
+        mail.setToAddresses(
+            new String[] {'kadambarimarne1@gmail.com'}
+        );
+
+        // Subject
+        mail.setSubject('Salesforce Email With Attachment');
+
+        // Body
+        mail.setPlainTextBody(
+            'Hello! This email contains attachment.'
+        );
+
+        // Create Attachment
+        Messaging.EmailFileAttachment attach =
+            new Messaging.EmailFileAttachment();
+
+        attach.setFileName('sample.txt');
+
+        attach.setBody(
+            Blob.valueOf('This is sample attachment content')
+        );
+
+        attach.setContentType('text/plain');
+
+        // Attach File
+        mail.setFileAttachments(
+            new Messaging.EmailFileAttachment[] {attach}
+        );
+
+        // Send Email
+        Messaging.sendEmail(
+            new Messaging.SingleEmailMessage[] {mail}
+        );
+
+        System.debug('Mail With Attachment Sent Successfully');
+    }
+}
+ZES1.sendMailWithoutAttachment();
+public class ZES2 {
+
+    public String toAddress {get; set;}
+    public String subject {get; set;}
+    public String body {get; set;}
+
+    // REQUIRED FOR FILE UPLOAD
+    public Blob fileBody {get; set;}
+    public String fileName {get; set;}
+
+    public String message {get; set;}
+
+    public void sendMail() {
+
+        try {
+
+            Messaging.SingleEmailMessage mail =
+                new Messaging.SingleEmailMessage();
+
+            mail.setToAddresses(
+                new String[] {toAddress}
+            );
+
+            mail.setSubject(subject);
+
+            mail.setPlainTextBody(body);
+
+            // ATTACHMENT
+            Messaging.EmailFileAttachment attachment =
+                new Messaging.EmailFileAttachment();
+
+            attachment.setFileName(fileName);
+
+            attachment.setBody(fileBody);
+
+            mail.setFileAttachments(
+                new Messaging.EmailFileAttachment[] {attachment}
+            );
+
+            Messaging.sendEmail(
+                new Messaging.SingleEmailMessage[] {mail}
+            );
+
+            message = 'Email Sent Successfully!';
+
+        }
+        catch(Exception e) {
+
+            message = e.getMessage();
+        }
+    }
+}
+<apex:page controller="ZES2">
+
+    <apex:form enctype="multipart/form-data">
+
+        <apex:pageBlock title="Send Email">
+
+            <apex:pageBlockSection columns="1">
+
+                <apex:inputText value="{!toAddress}"
+                                label="Recipient"/>
+
+                <apex:inputText value="{!subject}"
+                                label="Subject"/>
+
+                <apex:inputTextarea value="{!body}"
+                                    label="Body"/>
+
+                <!-- FILE UPLOAD -->
+                <apex:inputFile value="{!fileBody}"
+                                filename="{!fileName}"/>
+
+            </apex:pageBlockSection>
+
+            <apex:commandButton value="Send Email"
+                                action="{!sendMail}"/>
+
+            <apex:outputText value="{!message}"/>
+
+        </apex:pageBlock>
+
+    </apex:form>
+
+</apex:page>
+*/
